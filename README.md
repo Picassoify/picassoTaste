@@ -7,8 +7,9 @@
 Skill for agents that need to design and build interfaces with real taste.
 
 ```bash
-npx picassoify setup
-npx picassoify clone taste
+git clone https://github.com/Picassoify/projectPicasso.git
+node projectPicasso/bin/picasso.mjs setup
+git clone https://github.com/Picassoify/picassoTaste.git
 ```
 
 Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-taste/SKILL.md](skills/picasso-taste/SKILL.md) after the clone. Search design before you draw.
@@ -17,7 +18,7 @@ Taste decides. [picassoDesign](../picassoDesign) supplies references, snippets, 
 
 ## Install
 
-`npx picassoify setup` copies this skill into `.cursor/skills`. You can also copy `skills/picasso-taste` yourself, or point the agent at this repo.
+`node projectPicasso/bin/picasso.mjs setup` copies this skill into `.cursor/skills`. You can also copy `skills/picasso-taste` yourself, or point the agent at this repo.
 
 Keep `picassoDesign` available as a sibling folder, or set:
 

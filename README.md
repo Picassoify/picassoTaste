@@ -1,12 +1,23 @@
+<p align="center">
+  <img src="assets/ip-wordmark.svg" alt="Picasso" width="320">
+</p>
+
 # picassoTaste
 
 Skill for agents that need to design and build interfaces with real taste.
+
+```bash
+npx picassoify setup
+npx picassoify clone taste
+```
+
+Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-taste/SKILL.md](skills/picasso-taste/SKILL.md) after the clone. Search design before you draw.
 
 Taste decides. [picassoDesign](../picassoDesign) supplies references, snippets, fonts, icons, textures, knowledge, and platform specs. Public CDN: https://picasso-design.nic-58f.workers.dev. Local Design files stay the source of truth.
 
 ## Install
 
-Copy `skills/picasso-taste` into the agent skills folder, or point the agent at this repo.
+`npx picassoify setup` copies this skill into `.cursor/skills`. You can also copy `skills/picasso-taste` yourself, or point the agent at this repo.
 
 Keep `picassoDesign` available as a sibling folder, or set:
 

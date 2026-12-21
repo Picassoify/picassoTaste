@@ -13,6 +13,8 @@ description: >-
 
 # Picasso Taste
 
+First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`. This file is the layer guide once `picassoTaste` is on disk.
+
 Build interfaces that feel made by someone with trained eyes, not assembled from a template.
 
 The method is disciplined: see clearly, steal structure, destroy the obvious, commit to one strong idea, and keep only what earns its place.

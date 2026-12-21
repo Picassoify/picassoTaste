@@ -1,5 +1,7 @@
 # picassoTaste
 
+First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`.
+
 Taste decides. Design supplies files. Curation and Video make media.
 
 1. Run `node src/cli.mjs doctor`.

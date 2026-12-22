@@ -6,7 +6,7 @@ Source: picassoDesign `uiSnippets/ui/`. Resolve the library with `node src/cli.m
 node <design-root>/scripts/design.mjs search "tabs" --kind ui --limit 8
 ```
 
-Each snippet is CodePen-style (`dist/` + `src/` + README/license). Purpose: mine real implementation patterns. Do **not** copy snippets blindly. Many snippets are demos and violate picassoTaste production rules. Use the pattern, rebuild it clean.
+Each snippet is a human-made CodePen-style study (`dist/` + `src/` + README/license). Reuse the mechanism 1-1 when it already meets the hard rules. Otherwise keep the structure and interaction, then rebuild with project tokens. Do **not** copy demo chrome, glow, or another brand's skin.
 
 ## Hard-rule filter (apply before reusing any snippet)
 

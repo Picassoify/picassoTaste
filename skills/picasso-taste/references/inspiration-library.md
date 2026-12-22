@@ -34,10 +34,12 @@ Site screenshots are ordered `01.png`, `02.png`, and so on.
 
 ## Protocol
 
-1. Pick 2 or 3 refs from the closest category.
-2. Extract structure, not style: layout, type hierarchy, spacing, color roles, image crop, CTA placement, mobile behavior.
-3. Write 5 bullets: what to steal, what to reject.
-4. Translate to the subject. If it still looks like the reference, you copied the skin.
+1. Search with `--kind inspiration`. Read `look`, then open `open` or `url`.
+2. Pick 2 or 3 refs from the closest category. Prefer different families, not six frames of one site.
+3. Extract structure, not style: layout, type hierarchy, spacing, color roles, image crop, CTA placement, mobile behavior.
+4. Write 5 bullets: what to steal, what to reject.
+5. Translate to the subject. If it still looks like the reference, you copied the skin.
+6. If search returns 0, say so. Do not invent a dashboard, hero, or menu that is not in the library.
 
 ## Category playbooks
 

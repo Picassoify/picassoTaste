@@ -92,11 +92,11 @@ State assumptions when the brief is thin.
 ## Build workflow
 
 ### 1. Pick references and snippets
-- Search picassoDesign. Open 2 or 3 references from `inspiration/` (see `references/inspiration-library.md`).
-- Search UI snippets. Read the snippet, extract the mechanism, then rebuild it with project tokens and hard rules (see `references/ui-snippets-index.md`).
+- Search picassoDesign. Open 2 or 3 references from `open` or `url` (see `references/inspiration-library.md`). Read `look`, then open the image. If search returns nothing, say so. Do not invent a reference.
+- Search UI snippets. These studies are human-made. Reuse the mechanism as-is when it already meets the hard rules. Otherwise rebuild it with project tokens (see `references/ui-snippets-index.md`). Open `open` or `dist/index.html`, then the `src/` files.
 - Use SVG snippets only when the task needs SVG or motion (see `references/svg-snippets-index.md`).
 - Read `knowledge/` notes when composition, color, space, or interface production is the problem. Search Design for `interface` when a page fails in the browser after it looks styled.
-- Do not copy demo styling. Snippets are for structure and interaction ideas.
+- Do not copy demo styling, logos, or another brand's skin.
 
 ### 2. Commit to one strong idea
 Pick one dominant direction: structure, type scale, image crop, color system, layout rhythm, or data view. Build around it.

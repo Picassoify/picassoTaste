@@ -45,3 +45,7 @@ No glows. No custom page scrollbars. No em dashes in UI copy. No colored outline
 Read [skills/picasso-taste/references/interface-production.md](skills/picasso-taste/references/interface-production.md) before shipping a page.
 
 Default stack unless the user asks otherwise: Vite, Vue 3, Vuetify 3, Phosphor Icons, D3 only for real charts.
+
+<p align="right">
+  <img src="https://github.com/Picassoify/.github/blob/main/ip.png?raw=true" alt="Picassoify Mark" width="36" />
+</p>

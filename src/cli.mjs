@@ -50,7 +50,10 @@ function doctor() {
     const check = spawnSync(process.execPath, [path.join(design.root, "scripts", "design.mjs"), "doctor"], {
       encoding: "utf8",
     });
-    if (check.status !== 0) issues.push("picassoDesign doctor failed");
+    if (check.status !== 0) {
+      const detail = (check.stderr || check.stdout || "picassoDesign doctor failed").trim().split(/\r?\n/)[0];
+      issues.push(`picassoDesign doctor failed: ${detail}`);
+    }
   }
   const skill = fs.readFileSync(path.join(root, "skills", "picasso-taste", "SKILL.md"), "utf8");
   if (!skill.includes("--kind ui")) issues.push("Taste skill still searches snippets without --kind ui");

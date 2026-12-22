@@ -57,7 +57,11 @@ test("skill and indexes stay current", () => {
   const ui = fs.readFileSync(path.join(root, "skills", "picasso-taste", "references", "ui-snippets-index.md"), "utf8");
   const svg = fs.readFileSync(path.join(root, "skills", "picasso-taste", "references", "svg-snippets-index.md"), "utf8");
   assert.match(skill, /--kind ui/);
+  assert.match(skill, /interface-production\.md/);
   assert.match(ui, /all 100/);
   assert.match(svg, /back2school-svg-animation-w-anime-js/);
   assert.doesNotMatch(skill, /C:\\\\Users\\\\lifa2/);
+  const production = fs.readFileSync(path.join(root, "skills", "picasso-taste", "references", "interface-production.md"), "utf8");
+  assert.match(production, /footer bottom/);
+  assert.match(production, /position: fixed/);
 });

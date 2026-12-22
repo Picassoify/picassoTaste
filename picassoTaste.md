@@ -17,6 +17,8 @@ The installable skill is `skills/picasso-taste/SKILL.md`.
 
 Taste decides. picassoDesign supplies the references, snippets, fonts, icons, textures, knowledge, and platform specs.
 
+Before shipping a page, read `skills/picasso-taste/references/interface-production.md`.
+
 Resolve the library with:
 
 ```bash

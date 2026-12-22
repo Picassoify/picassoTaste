@@ -30,7 +30,9 @@ Official direction: configure Vuetify through `createVuetify()` and centralize t
 - **SASS/variables:** use Vuetify settings/SASS variables only when needed for system-level changes.
 
 Practical defaults:
-- `VBtn`: solid primary action; no colored outline-only buttons. Set consistent height/density.
+- `VBtn`: solid primary action; no colored outline-only buttons. Set consistent height/density. Default `rounded: 0` and `elevation: 0`.
+- `.v-application` and `.v-application__wrap` can lock the page to the viewport and hide the footer. Use overflow visible and height auto when the page is taller than the screen.
+- A fixed header needs page padding equal to the header height. Keep the header fixed while a mobile menu locks scroll.
 - `VTextField`/`VTextarea`/`VSelect`: one variant across the app, clear labels, comfortable density.
 - `VCard`: low elevation or flat; use spacing and surface contrast.
 - `VDialog`/menus: clear focus management and escape/close behavior (Vuetify handles most).
@@ -63,7 +65,8 @@ Avoid:
 - No glows.
 - No custom page scrollbars.
 - No em dashes in copy.
-- No colored outline-only controls.
+- No colored outline-only controls. A filled control may reveal a thin hover ring when the brief asks.
+- Page ends at the footer. Full-page canvases measure the footer bottom.
 - Square/default corners unless theme truly calls for radius.
 - Bold is rare.
 - No duplicate sections.

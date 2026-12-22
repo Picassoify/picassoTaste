@@ -13,6 +13,9 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 - No rounded-everything default. Square edges are fine.
 - No overuse of bold. Bold is rare.
 - No fake proof (testimonials, logos, stats, reviews, awards, urgency).
+- No empty scroll under the footer. No canvas that grows the page.
+- No hover label that stays on screen after the pointer leaves or the page scrolls.
+- No leftover source hues in art after the page palette moves.
 
 ## Visual slop
 
@@ -33,6 +36,13 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 | Too many fonts | Visual panic | One family, maybe two. Use scale and weight. |
 | Everything centered | Safe but often weak | Use alignment to create structure and tension. |
 | Custom page scrollbar | Gratuitous UI chrome | Keep page scrollbars native. |
+| Empty band under the footer | Page length bug, often a canvas or `100vh` section | End the page at the footer. Measure backdrops from the footer bottom. |
+| Hairline seam between sections | Transparent padding reveals the layer behind | Give meeting sections an opaque join. |
+| Hover chrome stuck on screen | Label or outline survives scroll or leave | Hide hover state when the pointer leaves and when the page scrolls. |
+| Decoration painted over buttons | Pointer marks ignore stacking | Keep marks under cards, buttons, and FAQ items. |
+| Brand art stuck on the old green | Palette cycle updates CSS and skips the image | Remap leftover source hues by hue and chroma. |
+| Type floating off lined paper | Static pixel type on a scaling surface | Measure line pitch and scale type with the paper. |
+| Mobile film ending on a different field | Desktop and mobile end states drifted | Share the ended background unless the brief splits them. |
 
 ## Copy slop
 
@@ -59,6 +69,8 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 | Slow cinematic transitions | Keep UI motion fast and useful. |
 | Parallax for no reason | Use depth only when it supports meaning. |
 | Hover-only interactions | Make it work on touch and keyboard too. |
+| Hover that only works on the untransformed box | 3D and overflow miss the visible card | Hit-test the pointer against the visible rectangle. |
+| Label the pointer cannot reach | Hover ends before the action can be clicked | Include the path from the item to the label in the hover zone. |
 
 ## The slop test
 
@@ -70,5 +82,9 @@ Ask:
 4. If I remove the decoration, is there still an idea?
 5. Would I believe this if I were the user?
 6. Did I repeat myself in another section?
+7. Does the page end at the footer on desktop and on mobile?
+8. Does the header stay visible with the menu open?
+9. Do hover labels and outlines leave when the pointer leaves?
+10. Did leftover source colors survive a palette change?
 
-If the answer is bad, cut it.
+If the answer is bad, cut it. Read `interface-production.md` when a page fails one of these checks.

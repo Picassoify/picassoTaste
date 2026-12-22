@@ -32,6 +32,9 @@ Taste decides. picassoDesign supplies the references, snippets, fonts, icons, te
 - **Bold is rare.** Do not overuse bold. Most text should be regular or medium. Use bold only when hierarchy truly needs it.
 - **No decorative shadows/blur as fake polish.** Depth must be earned and subtle.
 - **Real accessibility.** Contrast, focus, semantics, keyboard, labels, reduced motion. No nested interactive controls.
+- **The page ends at the footer.** No empty scroll under the footer. Measure full-page canvases from the footer bottom.
+- **A fixed header stays visible.** It remains on screen while scrolling and while a mobile menu locks scroll.
+- **Look at the pixels.** A change the user cannot see did not land. Read `references/interface-production.md` before shipping a page.
 
 ## Default stack (use unless user asks otherwise)
 
@@ -92,7 +95,7 @@ State assumptions when the brief is thin.
 - Search picassoDesign. Open 2 or 3 references from `inspiration/` (see `references/inspiration-library.md`).
 - Search UI snippets. Read the snippet, extract the mechanism, then rebuild it with project tokens and hard rules (see `references/ui-snippets-index.md`).
 - Use SVG snippets only when the task needs SVG or motion (see `references/svg-snippets-index.md`).
-- Read `knowledge/` notes when composition, color, or rhythm is the problem.
+- Read `knowledge/` notes when composition, color, space, or interface production is the problem. Search Design for `interface` when a page fails in the browser after it looks styled.
 - Do not copy demo styling. Snippets are for structure and interaction ideas.
 
 ### 2. Commit to one strong idea
@@ -123,7 +126,9 @@ Define or confirm:
 - **Full pages/landing pages/portfolios:** include enough distinct sections to make the page useful (often 5 to 8, depending on brief). Do not pad. Count real content sections, not nav/footer/modals.
 - **Real content first.** Use the user's real text/data/images. If missing, use honest placeholders labeled as placeholders.
 - **No fake proof.** No invented testimonials, logos, stats, reviews, awards, or urgency.
-- **Mobile is a real layout.** Not a squashed desktop.
+- **Mobile is a real layout.** Not a squashed desktop. Tap targets, type size, header, menu, and footer spacing all get their own pass.
+- **The page stops at the footer.** Empty space under the footer, a growing canvas, or a viewport-locked app shell is a production bug.
+- **Subpages center their block** in the space under the header, then the footer follows.
 
 ## Page-type guidance
 
@@ -140,16 +145,21 @@ Define or confirm:
 - For visual choices, show the actual difference.
 - Motion must be short and purposeful. Reduced motion goes straight to the result.
 - No scroll-jacking.
+- Hit-test the visible rectangle when 3D, overflow, or transforms make element hover miss.
+- A hover label stays reachable, then hides on leave and on scroll.
+- Pointer-following decoration stays under cards, buttons, and FAQ items.
+- A mobile menu locks scroll, keeps the header, traps focus, and closes on Escape.
 
 ## Vuetify and code rules
 
 - Centralize theme/defaults in `createVuetify()` (theme roles, defaults, display/breakpoints).
 - Prefer Vuetify props/tokens over custom CSS. Avoid `!important`.
 - Use `v-defaults-provider` for scoped overrides.
-- Buttons: solid primary action, quieter secondary action. No colored outline-only buttons.
+- Buttons: solid primary action, quieter secondary action. No colored outline-only buttons. A filled control may reveal a thin hover ring when the brief asks for one.
 - Inputs: one consistent variant/density. Visible labels and clear validation.
 - Cards/surfaces: flat or low elevation. Structure comes from spacing and surfaces.
-- Radius: square/small by default.
+- Radius: square/small by default. Set `rounded: 0` on Vuetify buttons unless the brief needs curves.
+- Vuetify application wrappers can lock height and clip overflow. Keep the page taller than the viewport able to show the footer.
 
 ## D3 rules
 
@@ -172,6 +182,9 @@ Define or confirm:
 - Long text, empty states, and missing images do not break layout.
 - Images/assets are sized and licensed/real; no fake claims.
 - Fonts resolve from picassoDesign or the project, with no silent Arial fallback.
+- Header stays visible. Footer ends the page. Hover labels hide when the pointer leaves.
+- Palette-driven art has no leftover source hues. Desktop and mobile share a film's end state.
+- `references/interface-production.md` checks pass on the screens the brief named.
 
 For browser-level inspection, use the `browser` skill and its tools.
 
@@ -189,6 +202,7 @@ For browser-level inspection, use the `browser` skill and its tools.
 - `references/stack.md` - default stack knowledge (Vite/Vue/Vuetify/Phosphor/D3) and setup patterns.
 - `references/anti-slop.md` - slop patterns and replacements.
 - `references/frontend-craft.md` - concrete UI/copy/motion/layout rules.
+- `references/interface-production.md` - browser checks from a real landing page: header, footer, hover, palette, mobile, page length.
 - `references/design-math.md` - type scales, spacing, contrast, color, motion.
 - `references/inspiration-library.md` - map and protocol for picassoDesign inspiration.
 - `references/ui-snippets-index.md` - UI snippet verdicts and adaptation notes.

@@ -31,6 +31,7 @@ function doctor() {
     "skills/picasso-taste/SKILL.md",
     "skills/picasso-taste/references/anti-slop.md",
     "skills/picasso-taste/references/frontend-craft.md",
+    "skills/picasso-taste/references/interface-production.md",
     "skills/picasso-taste/references/inspiration-library.md",
     "skills/picasso-taste/references/ui-snippets-index.md",
     "skills/picasso-taste/references/svg-snippets-index.md",
@@ -53,6 +54,7 @@ function doctor() {
   }
   const skill = fs.readFileSync(path.join(root, "skills", "picasso-taste", "SKILL.md"), "utf8");
   if (!skill.includes("--kind ui")) issues.push("Taste skill still searches snippets without --kind ui");
+  if (!skill.includes("interface-production.md")) issues.push("Taste skill does not point at interface-production.md");
   return {
     ok: issues.length === 0,
     root,

@@ -179,7 +179,7 @@ These folders were extracted from `uiSnippets/archives/` into `uiSnippets/ui/`.
 | `cardstack-animation` | Stacked cards | STUDY | Use only if stacking explains the content. |
 | `image-scrolling` | Image scroll treatment | STUDY | No custom page scrollbar. |
 | `images-scroll-effect` | Image scroll effect | STUDY | Same. |
-| `infinite-perspective-image-slider` | Perspective slider | REJECT (default) | Heavy 3D. |
+| `infinite-perspective-image-slider` | Perspective slider | REJECT (default) | Heavy 3D. If the brief asks for a curved film strip, steal the arc and hit-test the visible card. Hide hover chrome on scroll. |
 | `depth-perception-transition` | Depth transition | STUDY | Rarely needed. |
 | `partial-distortion-logo` | Logo distortion | REJECT (prod UI) | Distortion fights legibility. |
 | `rotating-links-buttons-with-text-placed-on-a-circular-path` | Circular text path | STUDY | Logo or poster only. |
@@ -203,8 +203,8 @@ These folders were extracted from `uiSnippets/archives/` into `uiSnippets/ui/`.
 | `hero-centered-oversized-dark` | Centered dark hero | STUDY | Structure only. Rebuild with project tokens. No glow. |
 | `navbar-megamenu-dropdown` | Mega menu nav | ADAPT | Keyboard and click, not hover only. Solid controls. |
 | `pricing-table-full-dark` | Pricing comparison table | ADAPT | Real prices only. Dark theme is optional. |
-| `faq-two-column-accordion-color-panel` | Two-column FAQ | ADAPT | Prefer native disclosure semantics. |
-| `footer-dark-oversized-brand` | Oversized brand footer | STUDY | Keep footer useful, not decorative. |
+| `faq-two-column-accordion-color-panel` | Two-column FAQ | ADAPT | Prefer native disclosure semantics. One item open at a time. None open by default. Pad the open item so its outline sits off the text. |
+| `footer-dark-oversized-brand` | Oversized brand footer | STUDY | Keep footer useful. Show mark plus wordmark. Align icon squares with the copyright row. End the page at the footer. |
 | `slicecraft_material_pattern_pie_chart_studio` | Chart studio demo | STUDY | Use D3 only for real data. Do not copy the demo skin. |
 
 SVG-oriented extracts live in `svgSnippets/svg/` and are indexed in `svg-snippets-index.md`.

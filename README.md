@@ -40,6 +40,8 @@ node src/cli.mjs search "saas hero" --kind inspiration --limit 6
 
 ## Hard rules
 
-No glows. No custom page scrollbars. No em dashes in UI copy. No colored outline controls. Square corners by default. Bold is rare. Real accessibility. No fake proof.
+No glows. No custom page scrollbars. No em dashes in UI copy. No colored outline controls. Square corners by default. Bold is rare. Real accessibility. No fake proof. The page ends at the footer. A fixed header stays visible. Hover chrome leaves when the pointer leaves.
+
+Read [skills/picasso-taste/references/interface-production.md](skills/picasso-taste/references/interface-production.md) before shipping a page.
 
 Default stack unless the user asks otherwise: Vite, Vue 3, Vuetify 3, Phosphor Icons, D3 only for real charts.

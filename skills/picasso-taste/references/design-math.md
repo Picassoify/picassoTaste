@@ -38,6 +38,7 @@ Practical rules:
 - Line height: about 1.5 for body (1.4-1.7 depending on font/measure), about 1.1-1.25 for headings.
 - Line length: 45-75 characters (`ch`) for comfortable reading.
 - Limit to 3-4 text levels per screen.
+- Type on a physical surface follows that surface. Measure line pitch and tilt, then scale with the surface. Static pixels drift when the paper resizes.
 
 ## 2. Spacing scale
 

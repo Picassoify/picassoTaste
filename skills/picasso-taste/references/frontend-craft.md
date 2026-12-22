@@ -28,6 +28,11 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 - Give text room. Do not cram copy to the edges.
 - Prefer a simple grid. Break it once on purpose when it helps.
 - Mobile layout is its own layout.
+- The page ends at the footer. No empty scroll under it.
+- A fixed header stays visible, including while a mobile menu locks scroll. Pad the page by the header height.
+- Adjacent sections that should meet need an opaque join.
+- Subpages center their block under the header, then the footer follows.
+- Read `interface-production.md` when layout, hover, palette, or mobile checks fail.
 
 ## Vuetify / component practice
 
@@ -42,7 +47,8 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 
 - Primary action: solid/high-emphasis button.
 - Secondary action: quieter solid/tonal/neutral button.
-- Do not use colored outline-only CTAs.
+- Do not use colored outline-only CTAs. A filled control may show a thin hover ring when the brief asks for one.
+- Keep button order as the brief named it, including text then icon.
 - Disabled states must look disabled and be inaccessible to action.
 - Form fields need visible labels, clear help/error text, and enough hit area.
 
@@ -62,6 +68,8 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 - Check contrast (WCAG): normal text >= 4.5:1, large text/UI >= 3:1.
 - Do not rely on color alone for meaning.
 - Start palettes from the subject, brand, or picassoDesign knowledge notes.
+- If media drives the palette, remap leftover source hues in the art, including fringe pixels.
+- Recheck contrast after every palette step.
 
 ## Copy
 
@@ -78,6 +86,8 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 - Respect `prefers-reduced-motion`.
 - Do not animate layout in ways that cause jitter.
 - No bounce/glow spectacle as default.
+- Hide hover labels on leave and on scroll. Keep the path to the label inside the hover zone.
+- Hit-test the visible rectangle when transforms make element hover miss.
 
 ## Icons
 
@@ -109,6 +119,7 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 - No nested interactive controls.
 - Touch targets at least ~44x44px.
 - Test with long text, empty states, and mobile widths.
+- Mobile menus lock scroll, keep the header, trap focus, and close on Escape.
 
 ## Performance
 

@@ -64,7 +64,7 @@ Avoid:
 
 - No glows.
 - No custom page scrollbars.
-- No em dashes in copy.
+- No em dashes in copy. Follow `unslop.md`.
 - No colored outline-only controls. A filled control may reveal a thin hover ring when the brief asks.
 - Page ends at the footer. Full-page canvases measure the footer bottom.
 - Square/default corners unless theme truly calls for radius.

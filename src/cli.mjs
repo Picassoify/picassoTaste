@@ -30,6 +30,7 @@ function doctor() {
   const required = [
     "skills/picasso-taste/SKILL.md",
     "skills/picasso-taste/references/anti-slop.md",
+    "skills/picasso-taste/references/unslop.md",
     "skills/picasso-taste/references/frontend-craft.md",
     "skills/picasso-taste/references/interface-production.md",
     "skills/picasso-taste/references/inspiration-library.md",
@@ -58,6 +59,9 @@ function doctor() {
   const skill = fs.readFileSync(path.join(root, "skills", "picasso-taste", "SKILL.md"), "utf8");
   if (!skill.includes("--kind ui")) issues.push("Taste skill still searches snippets without --kind ui");
   if (!skill.includes("interface-production.md")) issues.push("Taste skill does not point at interface-production.md");
+  if (!skill.includes("You are the worker") || !skill.includes("Write the working brief yourself")) {
+    issues.push("Taste skill does not tell the model to write the brief");
+  }
   return {
     ok: issues.length === 0,
     root,

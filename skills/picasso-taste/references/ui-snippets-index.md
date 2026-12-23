@@ -1,4 +1,6 @@
-# UI Snippets Index (use all of it)
+# UI Snippets Index
+
+Do not read this whole file into context. Search Design with `--kind ui`, open the named snippet's `sources`, then read only that snippet's row here.
 
 Source: picassoDesign `uiSnippets/ui/`. Resolve the library with `node src/cli.mjs resolve`, then search:
 

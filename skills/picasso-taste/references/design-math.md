@@ -131,7 +131,7 @@ Before finishing, confirm:
 - Hierarchy: one clear focal point and obvious primary action.
 - Type/spacing: uses a scale, not random values.
 - Contrast: text/UI passes WCAG targets.
-- Content: real, specific, no fake proof, no em dashes.
+- Content: real, specific, no fake proof, no em dashes. Copy follows `unslop.md`.
 - Controls: solid clear states, no colored outline-only controls, no glow.
 - Layout: no duplicate sections; each section has one job.
 - Motion: purposeful, short, reduced-motion safe.

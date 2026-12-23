@@ -5,6 +5,7 @@ Thumbs.db
 .env.*
 node_modules/
 scratch/
+tests/
 __pycache__/
 *.py[cod]
 .pytest_cache/

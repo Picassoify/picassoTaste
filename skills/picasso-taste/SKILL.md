@@ -4,6 +4,7 @@ description: >-
   Build distinctive, production-ready frontend work with real taste.
   Use when building or redesigning websites, landing pages, product pages,
   portfolios, apps, dashboards, or any visual interface that must not look like AI slop.
+  Search Design UI snippets, read the returned sources, and reuse the mechanism.
   Default stack (unless user specifies otherwise): Vite + Vue 3 + Vuetify 3,
   Phosphor Icons, and D3 for data visualization when needed.
   Applies hard production rules: no glows, no custom page scrollbars, no em
@@ -21,13 +22,33 @@ The method is disciplined: see clearly, steal structure, destroy the obvious, co
 
 Taste decides. picassoDesign supplies the references, snippets, fonts, icons, textures, knowledge, and platform specs.
 
+## The model writes the brief
+
+You are the worker. This skill tells you how to think. Search and the other tools do not write the brief.
+
+Take the original user prompt, even if it is thin. Example: `make me a car website using the Picasso skill`.
+
+Write the working brief yourself. Keep every fact the user actually gave. Do not invent a brand, audience, prices, inventory, testimonials, stats, awards, or urgency. Unknowns stay unknown. Use labeled placeholders where real copy is missing. Then choose the Design searches from that brief.
+
+Apply this production bar:
+
+Make the work production ready. Green-light every layer this job uses. Keep tweaking, adjusting, and implementing until it is ready for real-world use. Find issues before they hit production. Clean things up. Do not break existing behavior. Put proper fallbacks and retries in place where the job needs them. Use conditioning and awareness for UI and UX. Support mobile UI fully. Optimize as far as best practices allow. Keep the result fast, smooth, responsive, and clean. Put in extra care on the requested work. Do not create fake branding, unasked features, or unneeded work. Treat the project with respect and proper awareness.
+
+Apply this craft bar:
+
+Keep wording professional and straightforward. Never use em dashes. Never use emojis unless the user asks for them. Keep sizing, spacing, and layout consistent. Keep consistency without recreating redundancy. Know what you are doing, talking about, and executing before you start work. Review the project scope, the project URL, the project that holds the skill file, or the repo the user referenced with that skill file. That referenced project is the one they want to work on.
+
+Read `references/unslop.md` before you write copy. Apply those rules to headings, buttons, empty states, and replies. Search Design for `copy` when a sentence could fit another product.
+
+Search, then open a few files. Do not read `catalog/assets.json`, the full UI snippet index, or every reference file.
+
 ## Production hard rules (non-negotiable)
 
 - **No glows.** Never use glows. No glow shadows, neon blur, halo effects, glow borders, text glow, or drop-shadow glow.
 - **No rounded-curve default.** Avoid rounded curves unless the theme truly calls for it (for example, a deliberate Swift/iOS-inspired interface). Square edges are fine.
 - **No custom scrollbars on page scrolling.** Never style page/body scrollbars. Leave page scrolling native.
-- **No em dashes in wording.** Never use the em dash character or `--` as an em dash in UI copy. Use commas, periods, colons, parentheses, or short sentences.
-- **Straightforward wording.** Professional, clear, easy to grasp. Say what matters. No hype, no filler, no fake poetry.
+- **No em dashes in wording.** Never use the em dash character, an en dash, or `--` as a dash in UI copy. Use a period or a comma. Do not put parentheses in place of a dash.
+- **Straightforward wording.** Professional, clear, easy to grasp. Say what the product does. No hype, no filler, no fake poetry. Follow `references/unslop.md`.
 - **No colored outlines on controls.** Never use colored outline/border-only buttons or labels (no fill or semi-transparent fill). No colored outline chips. No border-only colored CTA. Use solid, clear, accessible control styles.
 - **Bold is rare.** Do not overuse bold. Most text should be regular or medium. Use bold only when hierarchy truly needs it.
 - **No decorative shadows/blur as fake polish.** Depth must be earned and subtle.
@@ -78,7 +99,7 @@ If resolve fails, set `PICASSO_DESIGN` to the `picassoDesign` folder and retry.
 
 ## Before building
 
-Extract the brief in plain language:
+Start from the brief you wrote. Then extract:
 
 1. **What is this?** One sentence.
 2. **Who is it for?** Specific person and moment.
@@ -92,8 +113,9 @@ State assumptions when the brief is thin.
 ## Build workflow
 
 ### 1. Pick references and snippets
-- Search picassoDesign. Open 2 or 3 references from `open` or `url` (see `references/inspiration-library.md`). Read `look`, then open the image. If search returns nothing, say so. Do not invent a reference.
-- Search UI snippets. These studies are human-made. Reuse the mechanism as-is when it already meets the hard rules. Otherwise rebuild it with project tokens (see `references/ui-snippets-index.md`). Open `open` or `dist/index.html`, then the `src/` files.
+- Search picassoDesign with queries from the brief you wrote. Open 2 or 3 references from `open` or `url`. Read `look`, then open the image. If search returns nothing, say so. Do not invent a reference.
+- Search UI snippets with `--kind ui`. Read every path in `sources` (HTML, CSS, JS). Reuse the mechanism as-is when it already meets the hard rules. Otherwise rebuild it with project tokens. Name the snippet you reused. Do not stop at `look`. Open `references/ui-snippets-index.md` only for that named snippet's verdict.
+- Do not read the catalog or the full snippet index into context.
 - Use SVG snippets only when the task needs SVG or motion (see `references/svg-snippets-index.md`).
 - Read `knowledge/` notes when composition, color, space, or interface production is the problem. Search Design for `interface` when a page fails in the browser after it looks styled.
 - Do not copy demo styling, logos, or another brand's skin.
@@ -175,6 +197,7 @@ Define or confirm:
 - Real words, no placeholders left behind (unless labeled on purpose).
 - No duplicate sections.
 - No glow / no custom page scrollbar / no colored outline controls / no em dashes.
+- Copy passes `references/unslop.md`.
 - Bold is rare.
 - Contrast passes (normal text 4.5:1, large text/UI 3:1).
 - Keyboard/focus works. No nested interactive controls.
@@ -201,6 +224,7 @@ For browser-level inspection, use the `browser` skill and its tools.
 
 - `references/stack.md` - default stack knowledge (Vite/Vue/Vuetify/Phosphor/D3) and setup patterns.
 - `references/anti-slop.md` - slop patterns and replacements.
+- `references/unslop.md` - writing rules that cut AI patterns from copy and replies.
 - `references/frontend-craft.md` - concrete UI/copy/motion/layout rules.
 - `references/interface-production.md` - browser checks from a real landing page: header, footer, hover, palette, mobile, page length.
 - `references/design-math.md` - type scales, spacing, contrast, color, motion.

@@ -6,7 +6,7 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 
 - No glows. No neon/blur halo effects.
 - No custom scrollbars on page scrolling.
-- No em dashes in copy.
+- No em dashes in copy. Follow `unslop.md`.
 - No colored outline/border-only buttons or labels (no fill or semi-transparent fill).
 - Default to square or very small radius. Larger radius only for a deliberate theme (for example Swift/iOS-inspired).
 - Bold is rare. Most UI text should be regular or medium.
@@ -76,7 +76,7 @@ Concrete rules for making the work feel real. Use judgment. These are defaults, 
 - Say the real thing.
 - Prefer specific labels over generic ones (`Book a workshop`, `Download report`, `View pricing`).
 - No hype, no filler, no fake urgency.
-- No em dashes. Use simple punctuation.
+- No em dashes. Use a period or a comma. Read `unslop.md` before shipping copy.
 - Keep it short. If a sentence can lose words and keep meaning, cut them.
 
 ## Motion

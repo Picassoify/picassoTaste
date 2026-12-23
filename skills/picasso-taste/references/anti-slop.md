@@ -8,7 +8,8 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 
 - No glows. No neon blur, halo shadows, glow borders, text glow, drop-shadow glow.
 - No custom scrollbars on page scrolling.
-- No em dashes in UI copy. Use commas, periods, colons, or short sentences.
+- No em dashes in UI copy. Use a period or a comma. Do not put parentheses in place of a dash.
+- Follow `unslop.md` for AI vocabulary, filler, chatbot phrasing, and metaphor nouns.
 - No colored outline/border-only buttons or labels (no fill or semi-transparent fill).
 - No rounded-everything default. Square edges are fine.
 - No overuse of bold. Bold is rare.
@@ -57,7 +58,10 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 | "Trusted by thousands" with no proof | Show real proof or remove it. |
 | Fake testimonials / fake stats / fake urgency | Real evidence only. |
 | "Learn more" on every button | Name the action. |
-| Em dashes everywhere | Use commas, periods, colons, or short sentences. |
+| Em dashes everywhere | Use a period or a comma. |
+| Additionally / crucial / delve / leverage | Use the plain word. |
+| "Not just X, but Y" | State the point. |
+| Chatbot closers and praise openers | Answer with the fact or the next action. |
 | Loud bold everywhere | Use weight sparingly for real hierarchy. |
 
 ## Motion slop
@@ -77,7 +81,7 @@ It looks finished, but it says nothing. It is generic, over-decorated, emotional
 Ask:
 
 1. Have I seen this exact shape before?
-2. Could this copy fit any other product?
+2. Could this copy fit any other product? If yes, rewrite it with `unslop.md`.
 3. Did I add this because it helps, or because it looks "designed"?
 4. If I remove the decoration, is there still an idea?
 5. Would I believe this if I were the user?

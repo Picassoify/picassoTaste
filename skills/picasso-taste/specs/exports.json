@@ -1,0 +1,53 @@
+{
+  "aliases": {
+    "og": "open-graph",
+    "opengraph": "open-graph",
+    "play": "google-play",
+    "google": "google-play",
+    "apple": "apple-app-store",
+    "ios": "apple-app-store",
+    "app-store": "apple-app-store",
+    "chrome": "chrome-web-store",
+    "cws": "chrome-web-store"
+  },
+  "promo": {
+    "yt-thumb": {
+      "from": "youtube",
+      "type": "video thumbnail"
+    },
+    "thumb-16-9": "1280x720",
+    "thumb-blog": {
+      "from": "open-graph",
+      "type": "og:image"
+    },
+    "play-feature": {
+      "from": "google-play",
+      "type": "feature graphic"
+    },
+    "cws-promo-tile": {
+      "from": "chrome-web-store",
+      "type": "small promo tile"
+    },
+    "cws-marquee": {
+      "from": "chrome-web-store",
+      "type": "marquee promo"
+    },
+    "cws-screenshot": {
+      "from": "chrome-web-store",
+      "type": "screenshot"
+    },
+    "play-phone": "1080x1920",
+    "ads-wide": "1200x628",
+    "ads-square": "1200x1200",
+    "ads-vertical": "900x1600",
+    "square-1080": "1080x1080",
+    "portrait": {
+      "from": "social",
+      "type": "feed portrait"
+    },
+    "story-1080": {
+      "from": "social",
+      "type": "video cover"
+    }
+  }
+}

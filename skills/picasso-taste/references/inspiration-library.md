@@ -34,7 +34,7 @@ Site screenshots are ordered `01.png`, `02.png`, and so on.
 
 ## Protocol
 
-1. Search with `--kind inspiration`. Read `look`, then open `open` or `url`.
+1. Search with `--kind inspiration`. Read `look`, `use`, `avoid`, and `fits` first. Open the image only when the card still leaves a real question.
 2. Pick 2 or 3 refs from the closest category. Prefer different families, not six frames of one site.
 3. Extract structure, not style: layout, type hierarchy, spacing, color roles, image crop, CTA placement, mobile behavior.
 4. Write 5 bullets: what to steal, what to reject.

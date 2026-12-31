@@ -108,9 +108,7 @@ When adapting a snippet: keep the structure and interaction, replace the visual 
 | `masked-glitter-icons-w-canvas` | Canvas glitter icons | REJECT | Same. |
 | `sunrise-to-starry-night` | Scene animation | REJECT (prod UI) | Demo art. Also contains custom scrollbar/text-shadow in source. |
 | `webkit-animated-text-shadow-pattern` | Animated text shadow | REJECT | Text-shadow effect is glow/decoration. |
-| `css-sticky-progressive-blur-on-scroll` | Progressive blur | REJECT (default) | Blur effect; not a default UI pattern. |
 | `liquid-glass-scroll-drag-configure-chromium` | Liquid glass UI | REJECT | Glow/glass/blur aesthetic conflicts with rules. |
-| `noise-webgl-button-for-web` | WebGL noise | REJECT | Heavy decorative effect. |
 | `melancholy` | Mood/visual demo | REJECT (prod UI) | Art demo, not product pattern. |
 | `mi-fa-cacare-un-attimo-code-moonymel` | Visual demo | REJECT (prod UI) | Art/demo. |
 | `don-t-touch` | Novelty interaction | REJECT (prod UI) | Novelty demo. |
@@ -139,7 +137,6 @@ When adapting a snippet: keep the structure and interaction, replace the visual 
 | `border-punch-outs-w-mask-composite` | Mask-composite cutout shapes | STUDY | Niche visual technique; use sparingly and keep edges clean. |
 | `css-scoped-custom-property-trail-grid` | Scoped custom properties for grid effects | STUDY | Good CSS technique; avoid noisy visuals. |
 | `building-text-with-svg` | SVG text construction | STUDY | Useful for logos/headlines only when needed; prefer real text for content. |
-| `masked-svg-loader-w-css` | SVG masking | ADAPT | Utility technique. |
 | `untitled` | Unknown demo | STUDY | Inspect before use; unnamed snippets get no trust by default. |
 | `interactive-3d-expressive-avatarreact-three-js-shaders` | 3D avatar/WebGL | REJECT (default) | Heavy, gimmicky for most product UI. Only for a deliberate 3D product. |
 

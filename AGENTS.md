@@ -1,8 +1,8 @@
 # picassoTaste
 
-First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`.
+From the workspace, clone [projectPicasso](https://github.com/Picassoify/projectPicasso) once with `git clone https://github.com/Picassoify/projectPicasso.git`, then run `node projectPicasso setup`.
 
-Taste decides. Design supplies files. Curation and Video make media.
+Taste maintains all four layer guides under `skills/`. Platform JSON and the export presets live in `skills/picasso-taste/specs/`. Update the generated GitHub distribution with `node ../projectPicasso/scripts/skills.mjs --write`. Use `node src/cli.mjs spec og` for a size lookup. For interface work follow the checks below.
 
 1. Run `node src/cli.mjs doctor`.
 2. Read `skills/picasso-taste/SKILL.md`.

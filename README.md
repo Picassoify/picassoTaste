@@ -8,17 +8,26 @@ Skill for agents that need to design and build interfaces with real taste.
 
 ```bash
 git clone https://github.com/Picassoify/projectPicasso.git
-node projectPicasso/bin/picasso.mjs setup
+node projectPicasso setup
 git clone https://github.com/Picassoify/picassoTaste.git
 ```
 
 Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-taste/SKILL.md](skills/picasso-taste/SKILL.md) after the clone. Search design before you draw.
 
-Taste decides. [picassoDesign](../picassoDesign) supplies references, snippets, fonts, icons, textures, knowledge, and platform specs. Public CDN: https://picasso-design.nic-58f.workers.dev. Local Design files stay the source of truth.
+Taste decides. [picassoDesign](https://github.com/Picassoify/picassoDesign) supplies references, snippets, fonts, icons, textures, knowledge and shared sound effects. Taste maintains all four layer guides and the platform data under `skills/picasso-taste/specs`. Use `node src/cli.mjs spec og` for a size lookup. The export manifest maps presets to named assets. Literal sizes are project presets. Public CDN: https://picasso-design.nic-58f.workers.dev. Local Design files stay the source of truth.
+
+## Inspect a change
+
+```bash
+node src/cli.mjs study "food hero" --ui "mobile menu" --limit 1
+node src/cli.mjs audit http://localhost:5173 --menu ".nav-toggle" --footer "footer" --out scratch/review-1
+```
+
+Study uses the reviewed snippet index, reports missing queries and excludes study-only and rejected examples. Raw search stays available. Audit uses Python Playwright and Chromium. It opens the specified mobile menu with Enter, tries Tab, scrolling and Escape, then checks focus return. It measures horizontal overflow and optional footer gaps at 390 and 1440 pixels. Use the actual selectors and inspect the output.
 
 ## Install
 
-`node projectPicasso/bin/picasso.mjs setup` copies this skill into `.cursor/skills`. You can also copy `skills/picasso-taste` yourself, or point the agent at this repo.
+`node projectPicasso setup` copies this skill into `.cursor/skills`. You can also copy `skills/picasso-taste` yourself, or point the agent at this repo.
 
 Keep `picassoDesign` available as a sibling folder, or set:
 

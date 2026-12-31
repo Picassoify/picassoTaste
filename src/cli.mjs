@@ -5,7 +5,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const resolveScript = path.join(root, "skills", "picasso-taste", "scripts", "resolve-design.mjs");
+import { parseArgs } from "node:util";
+import { location, resolveRoot, library } from "../skills/picasso-taste/scripts/library.mjs";
+import { specs, specSearch } from "../skills/picasso-taste/scripts/specs.mjs";
+import { audit, study } from "../skills/picasso-taste/scripts/study.mjs";
 
 function print(data) {
   process.stdout.write(`${JSON.stringify(data, null, 2)}\n`);
@@ -14,15 +17,6 @@ function print(data) {
 function fail(message) {
   console.error(JSON.stringify({ ok: false, error: message }, null, 2));
   process.exit(1);
-}
-
-function resolveDesign() {
-  const result = spawnSync(process.execPath, [resolveScript], { encoding: "utf8" });
-  if (result.status !== 0) {
-    process.stderr.write(result.stderr || result.stdout);
-    process.exit(result.status ?? 1);
-  }
-  return JSON.parse(result.stdout);
 }
 
 function doctor() {
@@ -37,17 +31,24 @@ function doctor() {
     "skills/picasso-taste/references/ui-snippets-index.md",
     "skills/picasso-taste/references/svg-snippets-index.md",
     "skills/picasso-taste/scripts/resolve-design.mjs",
+    "skills/picasso-taste/scripts/study.mjs",
+    "skills/picasso-taste/scripts/library.mjs",
+    "skills/picasso-taste/scripts/audit.py",
   ];
   for (const rel of required) {
     if (!fs.existsSync(path.join(root, rel))) issues.push(`missing ${rel}`);
   }
+  try { specs(); } catch (error) { issues.push(error.message); }
+  for (const name of ["video","design","curation"]) {
+    if (!fs.existsSync(path.join(root,"skills","picasso-"+name,"SKILL.md"))) issues.push("missing skill for "+name);
+  }
   let design = null;
   try {
-    design = resolveDesign();
+    design = location(resolveRoot());
   } catch (error) {
     issues.push(error.message || String(error));
   }
-  if (design) {
+  if (design?.root) {
     const check = spawnSync(process.execPath, [path.join(design.root, "scripts", "design.mjs"), "doctor"], {
       encoding: "utf8",
     });
@@ -66,30 +67,39 @@ function doctor() {
     ok: issues.length === 0,
     root,
     design: design?.root || null,
+    mode: design?.mode,
+    cdn: design?.cdn,
     issues,
   };
 }
 
 const cmd = process.argv[2] || "help";
-if (cmd === "resolve") print(resolveDesign());
-else if (cmd === "doctor") {
-  const report = doctor();
-  print(report);
-  if (!report.ok) process.exit(1);
-} else if (cmd === "search") {
-  const design = resolveDesign();
-  const result = spawnSync(
-    process.execPath,
-    [path.join(design.root, "scripts", "design.mjs"), "search", ...process.argv.slice(3)],
-    { stdio: "inherit" }
-  );
-  process.exit(result.status ?? 1);
-} else {
-  print({
-    commands: {
-      doctor: "check Taste skill files and Design library",
-      resolve: "print the picassoDesign root",
-      search: "search Design: search \"food hero\" --kind inspiration --limit 6",
-    },
-  });
-}
+try {
+  if (cmd === "resolve") print(location(resolveRoot()));
+  else if (cmd === "spec") print(specs(process.argv.slice(3).join(" ")));
+  else if (cmd === "doctor") {
+    const report = doctor();
+    print(report);
+    if (!report.ok) process.exitCode=1;
+  } else if (cmd === "search" || cmd === "study") {
+    const options = { limit:{type:"string"}, [cmd==="study" ? "ui" : "kind"]:{type:"string"} };
+    const {values,positionals}=parseArgs({args:process.argv.slice(3),allowPositionals:true,options});
+    const query=positionals.join(" ").trim();
+    const limit=Number(values.limit ?? (cmd==="study" ? 2 : 8));
+    if (cmd==="study") print(await study({look:query,ui:values.ui,limit}));
+    else {
+      if (!query || !Number.isInteger(limit) || limit<1 || limit>40) fail("Provide a query and limit from 1 to 40");
+      print(values.kind==="spec" ? specSearch(query,limit) : await (await library())(query,values.kind,limit));
+    }
+  } else if (cmd === "audit") {
+    process.exitCode = audit(process.argv.slice(3));
+  } else if (["help","-h","--help"].includes(cmd)) print({commands:{
+    doctor:"check the skill and available Design source",
+    spec:"spec og|play|ios|chrome|favicon|social|youtube",
+    resolve:"show the local root or CDN",
+    search:'search "food hero" --kind inspiration --limit 6',
+    study:'study "food hero" --ui "mobile menu" --limit 2',
+    audit:'audit http://localhost:5173 --menu ".menu-toggle" --footer "footer"'
+  }});
+  else fail("Unknown command " + cmd);
+} catch (error) { fail(error.message); }
